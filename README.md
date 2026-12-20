@@ -1,5 +1,21 @@
 # Customer Service Agents Demo
 
+## Verification Results & Local Setup
+
+> Adapted from [`openai/openai-cs-agents-demo`](https://github.com/openai/openai-cs-agents-demo) (MIT License).
+
+Local checks below need no paid API keys:
+
+| Check | Command | Result |
+|---|---|---|
+| Python syntax | `cd python-backend && python -m compileall -q .` | ✅ Passed (0.08s) |
+| Backend import | `cd python-backend && python -c "import main"` | ✅ Passed |
+| UI production build | `cd ui && npm ci && npm run build` | ✅ Passed: 4/4 static pages, 123 kB first-load JS (15.8s) |
+| UI lint | `cd ui && npm run lint` | ⚠️ Not run: ESLint is not configured |
+| Python tests | `pytest` | ⚠️ Not run: there are no pytest files |
+
+To repeat the import check, set a placeholder key: `OPENAI_API_KEY=dummy python -c "import main"`.
+
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![NextJS](https://img.shields.io/badge/Built_with-NextJS-blue)
 ![OpenAI API](https://img.shields.io/badge/Powered_by-OpenAI_API-orange)
